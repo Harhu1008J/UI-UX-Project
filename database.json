@@ -1,0 +1,201 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Introduction to Web Development",
+      "description": "Learn the basics of HTML, CSS, and JS.",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80",
+      "progress": 45,
+      "modules": [
+        {
+          "id": 11,
+          "title": "Module 1: HTML Fundamentals",
+          "tasks": [
+            { "id": 101, "title": "Watch: HTML Intro", "completed": true },
+            { "id": 102, "title": "Setup VS Code", "completed": true },
+            { 
+              "id": 103, "title": "Quiz: HTML Basics", "completed": false,
+              "questions": [
+                { "q": "What does HTML stand for?", "options": ["Hyper Text Markup Language", "High Tech Multi Language", "Hyper Tool Multi Language"], "correct": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "UI/UX Design Masterclass",
+      "description": "Master the art of creating stunning user interfaces and experiences.",
+      "image": "https://images.unsplash.com/photo-1586717791821-3f44a563cc4c?auto=format&fit=crop&w=400&q=80",
+      "progress": 0,
+      "modules": [
+        {
+          "id": 21,
+          "title": "Module 1: Design Principles",
+          "tasks": [
+            { "id": 201, "title": "Watch: Color Theory", "completed": false },
+            { "id": 202, "title": "Typography Basics", "completed": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Advanced Python for Data Science",
+      "description": "Dive deep into Pandas, NumPy, and Scikit-Learn.",
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80",
+      "progress": 0,
+      "modules": [
+        {
+          "id": 31,
+          "title": "Module 1: Data Analysis with Pandas",
+          "tasks": [
+            { "id": 301, "title": "DataFrame Operations", "completed": false },
+            { "id": 302, "title": "Data Cleaning Techniques", "completed": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Modern React Development",
+      "description": "Build scalable web applications with React 18 and Hooks.",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=400&q=80",
+      "progress": 0,
+      "modules": [
+        {
+          "id": 41,
+          "title": "Module 1: React Fundamentals",
+          "tasks": [
+            { "id": 401, "title": "JSX and Components", "completed": false },
+            { "id": 402, "title": "State and Props", "completed": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Cybersecurity Fundamentals",
+      "description": "Learn to protect systems and networks from digital attacks.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80",
+      "progress": 0,
+      "modules": [
+        {
+          "id": 51,
+          "title": "Module 1: Introduction to Cybersecurity",
+          "tasks": [
+            { "id": 501, "title": "Threat Landscape", "completed": false },
+            { "id": 502, "title": "Encryption Basics", "completed": false }
+          ]
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "title": "HTML Layouts Practice",
+      "dueDate": "2026-04-25",
+      "status": "Pending",
+      "questions": [
+        { "q": "Which tag is used for the main content area?", "options": ["<header>", "<main>", "<footer>"], "correct": 1 },
+        { "q": "What is the purpose of the <aside> tag?", "options": ["Main content", "Sidebar content", "Page footer"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "CSS Flexbox Challenge",
+      "dueDate": "2026-04-26",
+      "status": "Pending",
+      "questions": [
+        { "q": "What property defines the main axis?", "options": ["flex-direction", "justify-content", "align-items"], "correct": 0 },
+        { "q": "Which value makes items wrap?", "options": ["nowrap", "wrap", "reverse"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "JavaScript Logic Brainteaser",
+      "dueDate": "2026-04-28",
+      "status": "Pending",
+      "questions": [
+        { "q": "What is the result of 2 + '2' in JS?", "options": ["4", "22", "undefined"], "correct": 1 },
+        { "q": "Which method removes the last element from an array?", "options": ["pop()", "push()", "shift()"], "correct": 0 }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Responsive Design Audit",
+      "dueDate": "2026-04-30",
+      "status": "Pending",
+      "questions": [
+        { "q": "What does a Media Query target?", "options": ["Browser color", "Viewport width", "Font size"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "UI/UX User Flow Mapping",
+      "dueDate": "2026-05-02",
+      "status": "Pending",
+      "questions": [
+        { "q": "What is a 'User Persona'?", "options": ["A fictional user representation", "A database table", "A CSS class"], "correct": 0 }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "API Integration Project",
+      "dueDate": "2026-05-05",
+      "status": "Pending",
+      "questions": [
+        { "q": "What does JSON stand for?", "options": ["Java Object Notation", "JavaScript Object Notation", "Just Simple Object Node"], "correct": 1 },
+        { "q": "Which status code means 'Not Found'?", "options": ["200", "404", "500"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Database Schema Design",
+      "dueDate": "2026-05-10",
+      "status": "Pending",
+      "questions": [
+        { "q": "What is a 'Primary Key'?", "options": ["A unique identifier", "A common password", "A style property"], "correct": 0 },
+        { "q": "Which command is used to add data?", "options": ["SELECT", "INSERT", "DELETE"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "UI Wireframing Project",
+      "dueDate": "2026-05-15",
+      "status": "Pending",
+      "questions": [
+        { "q": "What is the main purpose of a wireframe?", "options": ["Visual design", "Structural layout", "Final code"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Python Data Cleaning",
+      "dueDate": "2026-05-18",
+      "status": "Pending",
+      "questions": [
+        { "q": "Which method drops NaN values?", "options": ["dropna()", "fillna()", "remove()"], "correct": 0 }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "React Component Challenge",
+      "dueDate": "2026-05-20",
+      "status": "Pending",
+      "questions": [
+        { "q": "What hook is used for side effects?", "options": ["useState", "useEffect", "useContext"], "correct": 1 }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Network Security Audit",
+      "dueDate": "2026-05-25",
+      "status": "Pending",
+      "questions": [
+        { "q": "What does a Firewall do?", "options": ["Speeds up internet", "Filters traffic", "Stores passwords"], "correct": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "title": "Web Basics Assessment",
+    "courseId": 1,
+    "questions": [
+      {
+        "q": "What does HTML stand for?",
+        "options": [
+          "Hyper Text Markup Language",
+          "High Tech Modern Language",
+          "Hyperlink Tool Markup",
+          "Home Tool Markup Language"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Which property is used to change background color?",
+        "options": [
+          "color",
+          "bgcolor",
+          "background-color",
+          "fill"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "UI/UX Design Quiz",
+    "courseId": 2,
+    "questions": [
+      {
+        "q": "What is the primary purpose of a wireframe?",
+        "options": [
+          "To apply colors and typography",
+          "To outline the structural layout",
+          "To write backend code",
+          "To optimize database queries"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which color scheme uses colors opposite each other on the color wheel?",
+        "options": [
+          "Analogous",
+          "Monochromatic",
+          "Complementary",
+          "Triadic"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Python Data Science Quiz",
+    "courseId": 3,
+    "questions": [
+      {
+        "q": "Which library is primarily used for data manipulation in Python?",
+        "options": [
+          "Matplotlib",
+          "Pandas",
+          "Django",
+          "Flask"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What data structure does Pandas use for 2D tabular data?",
+        "options": [
+          "Series",
+          "List",
+          "Dictionary",
+          "DataFrame"
+        ],
+        "correct": 3
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "React Fundamentals Quiz",
+    "courseId": 4,
+    "questions": [
+      {
+        "q": "What hook is used to manage state in a functional component?",
+        "options": [
+          "useEffect",
+          "useContext",
+          "useState",
+          "useReducer"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "In React, what are props?",
+        "options": [
+          "Properties passed from parent to child components",
+          "Internal component state",
+          "HTML attributes",
+          "CSS styles"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Cybersecurity Basics Quiz",
+    "courseId": 5,
+    "questions": [
+      {
+        "q": "What is phishing?",
+        "options": [
+          "A type of firewall",
+          "A secure network protocol",
+          "A fraudulent attempt to obtain sensitive information",
+          "A method to encrypt data"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Which of the following is a strong password?",
+        "options": [
+          "password123",
+          "admin",
+          "P@$$w0rd!",
+          "Tr0ub4dour&3"
+        ],
+        "correct": 3
+      }
+    ]
+  }
+]

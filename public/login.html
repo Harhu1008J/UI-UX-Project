@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaLMS | Authentication</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    
+    <nav>
+        <a href="/" class="logo" style="text-decoration: none;">LuminaLMS</a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="glass-card auth-card animate-fade-in">
+            <div id="authHeader">
+                <h2 id="authTitle">Welcome Back</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;" id="authSubtitle">Please enter your details to login</p>
+            </div>
+
+            <form id="authForm">
+                <div class="input-group" id="nameGroup" style="display: none;">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;" id="authBtn">Sign In</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+                <span id="toggleText">Don't have an account?</span>
+                <a href="#" id="toggleAuth" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

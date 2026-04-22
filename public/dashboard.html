@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaLMS | Premium Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    
+    <nav>
+        <div class="logo">LuminaLMS</div>
+        <div class="nav-user">
+            <span id="userName" style="margin-right: 1.5rem; color: var(--text-muted); font-weight: 600;">Student</span>
+            <button onclick="logout()" class="btn-primary" style="padding: 0.5rem 1.2rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div style="margin-bottom: 2rem; padding: 0 1rem;">
+                <h3 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Menu</h3>
+            </div>
+            <ul style="list-style: none;" id="sidebarNav">
+                <li><a href="#" id="nav-dashboard" class="sidebar-link active"><i class="fas fa-th-large"></i> Overview</a></li>
+                <li><a href="#" id="nav-courses" class="sidebar-link"><i class="fas fa-book"></i> My Courses</a></li>
+                <li><a href="#" id="nav-quizzes" class="sidebar-link"><i class="fas fa-vial"></i> Assessments</a></li>
+                <li><a href="#" id="nav-assignments" class="sidebar-link"><i class="fas fa-tasks"></i> Assignments</a></li>
+                <li><a href="#" id="nav-profile" class="sidebar-link"><i class="fas fa-user-cog"></i> Settings</a></li>
+            </ul>
+
+            <div class="glass-card progress-container" style="padding: 1.5rem; margin-top: 3rem;">
+                <h4 style="font-size: 0.9rem; margin-bottom: 1rem; text-align: center;">Weekly Goal</h4>
+                <div class="progress-circle-wrap">
+                    <svg class="circle-svg" width="150" height="150">
+                        <circle class="circle-bg" cx="75" cy="75" r="65"></circle>
+                        <circle class="circle-progress" id="weeklyProgress" cx="75" cy="75" r="65" stroke-dasharray="408.4" stroke-dashoffset="408.4"></circle>
+                    </svg>
+                    <div class="progress-text" id="progressPercent">0%</div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">Keep it up, you're almost there!</p>
+            </div>
+        </aside>
+
+        <main class="main-content animate-up" style="padding: 3rem;">
+            <!-- Dashboard Overview Section -->
+            <section id="section-dashboard" class="content-section">
+                <div style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 3rem; margin-bottom: 0.5rem; font-weight: 800;">Hello, <span id="welcomeName">Student</span>! 👋</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Your learning journey is looking great today.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <h4 style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Courses Done</h4>
+                        <p class="stat-value" id="stat-completed">12</p>
+                        <div style="font-size: 0.8rem; color: #10b981;"><i class="fas fa-arrow-up"></i> +2 this week</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h4 style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">In Progress</h4>
+                        <p class="stat-value" id="stat-progress">4</p>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Active learning</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h4 style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Average Score</h4>
+                        <p class="stat-value" id="stat-score">85%</p>
+                        <div style="font-size: 0.8rem; color: var(--primary-light);">Top 10% student</div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Continue Learning</h3>
+                    <div id="continueGrid" class="course-grid">
+                        <!-- Recently accessed courses -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Courses Section -->
+            <section id="section-courses" class="content-section hidden">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 800;">Explored Catalog</h2>
+                <div class="course-grid" id="courseGrid">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Quizzes Section -->
+            <section id="section-quizzes" class="content-section hidden">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800;">Assessments</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Test your knowledge and earn badges.</p>
+                
+                <div id="quizList" class="course-grid">
+                    <!-- Quiz list will be loaded here -->
+                </div>
+
+                <div id="quizWindow" class="glass-card quiz-card hidden">
+                    <div id="quizHeader" style="margin-bottom: 2rem;">
+                        <h3 id="quizTitle" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Quiz Title</h3>
+                        <div class="progress-bar" style="height: 6px;"><div class="progress-fill" id="quizProgressFill"></div></div>
+                    </div>
+                    <div id="quizContent">
+                        <h4 id="questionText" style="font-size: 1.3rem; margin-bottom: 2rem;">Question goes here?</h4>
+                        <div id="optionsList">
+                            <!-- Options -->
+                        </div>
+                    </div>
+                    <div id="quizResult" class="hidden" style="text-align: center;">
+                        <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">Quiz Complete!</h3>
+                        <p style="font-size: 1.5rem; margin-bottom: 2rem;">Your Score: <span id="finalScore" style="color: var(--primary); font-weight: 800;">0/0</span></p>
+                        <button onclick="closeQuiz()" class="btn-primary">Back to Assessments</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Content Section (Detailed) -->
+            <section id="section-course-view" class="content-section hidden">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <button onclick="goBackToCourses()" class="btn-primary" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);"><i class="fas fa-arrow-left"></i></button>
+                    <div>
+                        <h2 id="courseViewTitle" style="font-size: 2.2rem; font-weight: 800;">Course Content</h2>
+                        <p id="courseViewDescription" style="color: var(--text-muted); font-size: 0.9rem;">Course description goes here.</p>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1.8fr 1fr; gap: 2rem; align-items: start;">
+                    <!-- Main Learning Area -->
+                    <div class="glass-card" style="padding: 0; overflow: hidden;">
+                        <div style="width: 100%; aspect-ratio: 16/9; background: #000; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <img id="courseHeroImg" src="" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.5; position: absolute; top: 0; left: 0;">
+                            <div style="z-index: 1; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem; cursor: pointer; transition: transform 0.3s;" onclick="alert('Starting video lesson...')">
+                                    <i class="fas fa-play" style="margin-left: 5px;"></i>
+                                </div>
+                                <h3>Module 1: Getting Started</h3>
+                                <p style="color: var(--text-muted);">Watch this video to begin your journey.</p>
+                            </div>
+                        </div>
+                        <div style="padding: 2.5rem;">
+                            <h3 style="margin-bottom: 1rem;">Lesson Overview</h3>
+                            <p style="color: var(--text-muted); line-height: 1.6;">Welcome to the first module of this course. In this lesson, we will cover the fundamental concepts and prepare your environment for the practical tasks ahead. Make sure to check off the tasks in the sidebar as you complete them to track your progress.</p>
+                        </div>
+                        <div style="padding: 2.5rem; border-top: 1px solid var(--glass-border);">
+                            <h3 style="margin-bottom: 1.5rem;">Learning Resources</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="glass-card" style="padding: 1rem; display: flex; align-items: center; gap: 1rem; background: rgba(255,255,255,0.03);">
+                                    <i class="fas fa-file-pdf" style="color: #ef4444;"></i>
+                                    <span style="font-size: 0.9rem;">Course Syllabus.pdf</span>
+                                </div>
+                                <div class="glass-card" style="padding: 1rem; display: flex; align-items: center; gap: 1rem; background: rgba(255,255,255,0.03);">
+                                    <i class="fas fa-code" style="color: var(--accent);"></i>
+                                    <span style="font-size: 0.9rem;">Source Code.zip</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding: 2.5rem; border-top: 1px solid var(--glass-border);">
+                            <h3 style="margin-bottom: 1.5rem;">Submit Practical Task</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Paste your code or summary here to complete the practical milestone.</p>
+                            <textarea id="assignmentInput" placeholder="Type your answer or paste code here..." style="width: 100%; height: 120px; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white; outline: none; margin-bottom: 1rem;"></textarea>
+                            <button onclick="submitCourseAssignment()" class="btn-primary" style="width: 100%;">Submit & Gain Progress</button>
+                        </div>
+                    </div>
+
+                    <!-- Task Sidebar -->
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 style="font-size: 1.2rem;">Milestones</h3>
+                            <span id="courseViewProgress" style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">0%</span>
+                        </div>
+                        <div class="progress-bar" style="height: 6px; margin-bottom: 2rem;">
+                            <div class="progress-fill" id="courseViewProgressFill"></div>
+                        </div>
+                        
+                        <div id="taskList" class="task-list">
+                            <!-- Tasks will be loaded here -->
+                        </div>
+
+                        <div style="margin-top: 2.5rem; padding: 1.5rem; background: rgba(139, 92, 246, 0.05); border-radius: 16px; border: 1px solid rgba(139, 92, 246, 0.1);">
+                            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--primary-light);">Next Steps</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Complete all milestones to unlock the final certification quiz!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="section-assignments" class="content-section hidden">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 800;">Assignments</h2>
+                <div id="assignmentsGrid" class="assignments-list">
+                    <!-- Assignments will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Profile Settings Section -->
+            <section id="section-profile" class="content-section hidden">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 800;">Profile Settings</h2>
+                <div class="glass-card profile-form-container">
+                    <form id="profileForm">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="Aachal">
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="profileEmail" readonly>
+                        </div>
+                        <div class="input-group">
+                            <label>Bio</label>
+                            <textarea id="profileBio" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white; outline: none;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

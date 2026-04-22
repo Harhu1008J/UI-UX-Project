@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Aachal",
+    "email": "chouguleharshavardhan2004@gmail.com",
+    "password": "123456"
+  },
+  {
+    "name": "Aachal",
+    "email": "aachal@123gmail.com",
+    "password": "aachal"
+  },
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "password123"
+  }
+]

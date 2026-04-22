@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaLMS | Elevate Your Learning</title>
+    <meta name="description" content="A premium learning management system for modern students.">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    
+    <nav>
+        <div class="logo">LuminaLMS</div>
+        <div class="nav-auth" id="navAuth">
+            <a href="/login.html" class="btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="min-height: 90vh;">
+        <h1 class="animate-up" style="font-weight: 800; letter-spacing: -2px;">Master New Skills with <br><span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LuminaLMS</span></h1>
+        <p class="animate-up" style="animation-delay: 0.2s; font-size: 1.2rem; max-width: 700px;">Experience a premium, student-first platform designed for focus, progress tracking, and interactive learning. Elevate your potential today.</p>
+        <div class="hero-btns animate-up" style="animation-delay: 0.4s; margin-top: 2rem;">
+            <a href="/login.html" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Start Learning Now <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i></a>
+        </div>
+    </header>
+
+    <section id="features" style="padding: 8rem 10%;">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 4rem; font-weight: 800;">Why Choose <span style="color: var(--primary);">Lumina</span>?</h2>
+        <div class="course-grid">
+            <div class="glass-card" style="padding: 3rem; text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem;"><i class="fas fa-chart-line"></i></div>
+                <h3 style="margin-bottom: 1rem;">Progress Tracking</h3>
+                <p style="color: var(--text-muted);">Stay motivated with real-time analytics, milestone tracking, and visual progress indicators.</p>
+            </div>
+            <div class="glass-card" style="padding: 3rem; text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1.5rem;"><i class="fas fa-vial"></i></div>
+                <h3 style="margin-bottom: 1rem;">Smart Quizzes</h3>
+                <p style="color: var(--text-muted);">Test your knowledge with interactive assessments and get instant feedback on your performance.</p>
+            </div>
+            <div class="glass-card" style="padding: 3rem; text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1.5rem;"><i class="fas fa-magic"></i></div>
+                <h3 style="margin-bottom: 1rem;">Creative Design</h3>
+                <p style="color: var(--text-muted);">A beautiful, focus-oriented interface featuring glassmorphism and modern aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 10%; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-muted);">
+        <p>&copy; 2026 LuminaLMS. Crafted for excellence.</p>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        // Check if user is logged in
+        const userCookie = document.cookie.split('; ').find(row => row.startsWith('user='));
+        if (userCookie) {
+            document.getElementById('navAuth').innerHTML = `
+                <a href="/dashboard.html" class="btn-primary">Dashboard</a>
+            `;
+        }
+    </script>
+</body>
+</html>
